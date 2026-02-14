@@ -1,0 +1,211 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+html { scroll-behavior: smooth; }
+
+/* Design tokens */
+:root {
+  --bg: #0b0f1a;
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --muted: rgba(255,255,255,0.75);
+  --primary: #6ab0ff;
+  --primary-strong: #3b82f6;
+}
+
+body {
+  margin: 0;
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: var(--primary-strong);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Sports layout */
+.sports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  background: linear-gradient(90deg, #0d1b2a, #1b263b);
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  z-index: 10;
+}
+.sports-header .brand { display: flex; align-items: center; gap: 12px; }
+.sports-header .brand .ball-img { display: inline-block; width: 28px; height: 28px; }
+.sports-header h1 { font-size: 1.25rem; margin: 0; }
+.sports-header .nav { display: flex; gap: 16px; }
+.sports-header .nav a { color: #9ecae1; }
+.sports-header .nav a:hover { color: #d0e6f5; }
+
+.hero { position: relative; overflow: hidden; padding: 48px 24px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url('/images/hero-stadium.svg') center/cover no-repeat; opacity: 0.35; transform: scale(1.02); }
+.hero::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(1200px 300px at 10% -20%, rgba(59,130,246,0.35), transparent),
+  radial-gradient(1200px 300px at 90% -10%, rgba(14,165,233,0.25), transparent);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero__content { max-width: 1100px; margin: 0 auto; }
+.hero h2 { font-size: 2rem; margin: 0 0 8px; }
+.hero p { max-width: 720px; margin: 0 0 16px; color: var(--muted); }
+.hero__cta { display: flex; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); text-decoration: none; }
+.btn-primary { background: var(--primary-strong); color: #fff; border-color: transparent; }
+.btn-ghost { background: transparent; color: #fff; }
+
+.section { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.section h2 { margin-top: 0; }
+.muted { opacity: .75; }
+.muted { opacity: .75; }
+
+.match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.match-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; transition: transform .2s ease, box-shadow .2s ease; }
+.match-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+.match-card .teams { display: flex; justify-content: space-between; align-items: center; }
+.match-card .team { display: flex; align-items: center; gap: 10px; }
+.match-card .name { font-weight: 600; }
+.match-card .vs { opacity: 0.7; }
+.match-card .meta { display: flex; gap: 12px; margin-top: 8px; font-size: 0.9rem; opacity: 0.8; }
+.match-card .odds { display: flex; gap: 8px; margin-top: 8px; font-size: 0.9rem; flex-wrap: wrap; }
+.match-card .odds span { background: rgba(255,255,255,0.08); border: 1px solid var(--border); padding: 6px 8px; border-radius: 8px; }
+
+/* Actions as responsive grid for nice button layout */
+.match-card .actions { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+  gap: 10px; 
+  margin-top: 12px; 
+}
+
+.match-card .actions button { 
+  background: rgba(255,255,255,0.08); 
+  border-color: var(--primary); 
+  color: #000000; 
+  width: 100%; 
+  padding: 10px 12px; 
+  border-radius: 10px; 
+}
+.match-card .actions button:hover { border-color: var(--primary); }
+
+.picks-summary { margin-top: 16px; }
+.picks-summary ul { padding-left: 18px; }
+
+.predict-form { display: grid; gap: 12px; max-width: 520px; }
+.predict-form label { display: grid; gap: 6px; }
+.predict-form .radio-group div { display: flex; gap: 14px; }
+.predict-form button { justify-self: start; }
+
+.leaderboard { list-style: none; padding: 0; margin: 0; max-width: 520px; }
+.leaderboard li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; margin-bottom: 8px; }
+.leaderboard .user { font-weight: 600; }
+.leaderboard .points { opacity: 0.85; }
+
+.odds-table { width: 100%; border-collapse: collapse; }
+.odds-table th, .odds-table td { border: 1px solid rgba(255,255,255,0.12); padding: 8px 10px; }
+.odds-table th { background: rgba(255,255,255,0.06); }
+
+/* Modal (namespaced to avoid Bootstrap conflicts) */
+.app-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: grid; place-items: center; z-index: 1000; }
+.app-modal { width: min(900px, 92vw); background: #111827; color: #ffffff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.modal__header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.modal__body { padding: 16px; }
+
+/* Ensure buttons inside modal are legible */
+.app-modal button { background: #f9f9f9; color: #000; border-color: var(--border); }
+
+.details__teams { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.details__meta { display: grid; gap: 6px; margin: 12px 0; }
+.details__odds { display: flex; gap: 10px; margin-bottom: 12px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid var(--border); padding: 6px 8px; border-radius: 10px; }
+
+.map-container { height: 260px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+
+/* Slip + Toast */
+.slip-list { list-style: none; padding: 0; margin: 0; max-width: 560px; }
+.slip-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border); background: var(--card); border-radius: 10px; margin-bottom: 8px; }
+.slip-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+.toast-layer { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 50; }
+.toast { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
+.toast--success { border-color: #22c55e; }
+.toast--warn { border-color: #f59e0b; }
+.toast--error { border-color: #ef4444; }
+
+.slip-list { list-style: none; padding: 0; margin: 0; max-width: 560px; }
+.slip-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border); background: var(--card); border-radius: 10px; margin-bottom: 8px; }
+.slip-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+.toast-layer { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 50; }
+.toast { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
+.toast--success { border-color: #22c55e; }
+.toast--warn { border-color: #f59e0b; }
+.toast--error { border-color: #ef4444; }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+    color: #000000;
+  }
+  .sports-header { background: #f6f8fc; color: #213547; }
+  .match-card { background: #fff; border-color: #e5e7eb; }
+  .leaderboard li { border-color: #e5e7eb; }
+  .odds-table th, .odds-table td { border-color: #e5e7eb; }
+  .hero::before { background: url('/images/hero-stadium.svg') center/cover no-repeat; opacity: 0.25; }
+  .hero::after { background: linear-gradient(180deg, #f6f8fc, #ffffff); }
+  .btn-ghost { color: #213547; }
+  .app-modal { background: #ffffff; color: #213547; }
+}
